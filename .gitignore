@@ -21,3 +21,11 @@
 Homestead.json
 Homestead.yaml
 Thumbs.db
+
+# Secrets et donnees privees
+.env.*
+!.env.example
+*.sql
+*.sql.gz
+*.sqlite
+/.vercel
