@@ -59,28 +59,59 @@ class LocationController extends Controller
         return back()->with('success', 'Réservation annulée.');
     }
 
-    // --- 4. COMPATIBILITÉ (ANCIENS LIENS) ---
-    
     public function create(Request $request, $id)
     {
-        if (!Session::has('client_id')) {
+        if (!Auth::guard('client')->check()) {
              session(['url.intended' => url()->full()]);
-             return redirect()->route('client.login.form');
+             return redirect()->route('client.login.form')->with('error', 'Veuillez vous connecter pour réserver.');
         }
         
         $vehicule = Vehicule::with('agence', 'category')->findOrFail($id);
         
         $date_debut = $request->query('date_debut');
         $date_fin   = $request->query('date_fin');
+        
         $prixTotal = 0;
         $nbJours = 0;
+        if ($date_debut && $date_fin) {
+            $start = \Carbon\Carbon::parse($date_debut);
+            $end = \Carbon\Carbon::parse($date_fin);
+            $nbJours = $start->diffInDays($end) ?: 1;
+            $prixTotal = ($vehicule->category->tarifjournee ?? 50) * $nbJours;
+        }
 
         return view('bookings.create', compact('vehicule', 'date_debut', 'date_fin', 'prixTotal', 'nbJours'));
     }
 
     public function reserver(Request $request, $vehicule_id)
     {
-        // Redirige vers le dashboard unifié après réservation
-        return redirect()->route('client.profile')->with('success', 'Réservation effectuée !');
+        if (!Auth::guard('client')->check()) {
+            return redirect()->route('client.login.form');
+        }
+
+        $request->validate([
+            'date_debut' => 'required|date_format:Y-m-d H:i',
+            'date_fin' => 'required|date_format:Y-m-d H:i|after:date_debut',
+        ]);
+
+        $vehicule = Vehicule::with('category')->findOrFail($vehicule_id);
+        
+        $start = \Carbon\Carbon::parse($request->date_debut);
+        $end = \Carbon\Carbon::parse($request->date_fin);
+        $jours = $start->diffInDays($end) ?: 1;
+        $montantFinal = ($vehicule->category->tarifjournee ?? 50) * $jours;
+
+        Location::create([
+            'datesignature'  => now(),
+            'dateheuredebut' => $request->date_debut,
+            'dateheurefin'   => $request->date_fin,
+            'montantfacture' => $montantFinal,
+            'vehicule_id'    => $vehicule->id,
+            'client_id'      => Auth::guard('client')->id(),
+            'agence_id'      => $vehicule->agence_id,
+            'nbkmdebut'      => 0,
+        ]);
+
+        return redirect()->route('client.locations')->with('success', 'Félicitations ! Votre réservation est confirmée.');
     }
 }

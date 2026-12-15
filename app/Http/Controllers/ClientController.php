@@ -197,59 +197,7 @@ class ClientController extends Controller
         return back()->with('success', 'Profil mis à jour !');
     }
 
-    // --- 4. FLOTTE & RECHERCHE ---
-
-    public function touteLaFlotte(Request $request)
-    {
-        $query = Vehicule::with(['category', 'agence']);
-
-        if ($request->has('type_vehicule')) {
-            $type = $request->type_vehicule;
-            if ($type === 'voiture') {
-                $query->whereHas('category', function($q) { $q->where('genre_id', 15); });
-            } elseif ($type === 'utilitaire') {
-                $query->whereHas('category', function($q) { $q->where('genre_id', 17); });
-            }
-        }
-
-        if ($request->filled('pickup_location')) {
-            $lieu = $request->pickup_location;
-            $query->whereHas('agence', function($q) use ($lieu) {
-                $q->where('ville', 'LIKE', "%{$lieu}%")
-                  ->orWhere('nom', 'LIKE', "%{$lieu}%");
-            });
-        }
-
-        if ($request->filled('date_debut') && $request->filled('date_fin')) {
-            $start = $request->date_debut;
-            $end = $request->date_fin;
-            $query->whereDoesntHave('locations', function($q) use ($start, $end) {
-                $q->where('dateheuredebut', '<=', $end)
-                  ->where('dateheurefin', '>=', $start);
-            });
-        }
-
-        $vehicules = $query->get();
-        return view('vehicles.index', ['vehicules' => $vehicules, 'title' => 'Notre Flotte']);
-    }
-
-    public function vehiculesParCategorie($id)
-    {
-        $categorie = DB::table('categories')->where('id', $id)->first();
-
-        if (!$categorie) {
-            return redirect()->route('vehicules.flotte')->with('error', 'Catégorie introuvable.');
-        }
-
-        $vehicules = Vehicule::with(['category', 'agence'])
-            ->where('categorie_id', $id)
-            ->get();
-
-        return view('vehicles.index', [
-            'vehicules' => $vehicules,
-            'title' => 'Catégorie : ' . $categorie->libelle
-        ]);
-    }
+    // --- 4. RECHERCHE ---
 
     // Note : J'ai supprimé l'ancienne fonction 'mesLocations' de ce fichier
     // car elle faisait doublon et est maintenant gérée par showProfile.

@@ -84,14 +84,15 @@ $heroImage2 = function_exists('asset') ? asset('images/williamsreunauly.jpg') : 
         /* --- LAYOUT HERO --- */
         .hero-wrapper {
             position: relative;
-            height: 100vh; /* Full viewport height */
-            height: 100dvh; /* Dynamic viewport height for mobile */
+            min-height: 100vh; /* Full viewport height */
+            min-height: 100dvh; /* Dynamic viewport height for mobile */
             width: 100%;
             background: #000;
             z-index: 10;
             display: flex;
             flex-direction: column;
-            justify-content: flex-end;
+            justify-content: flex-start;
+            padding-top: 140px; /* Espace pour la navbar */
         }
 
         /* --- SEARCH BAR RESPONSIVE --- */
@@ -152,8 +153,9 @@ $heroImage2 = function_exists('asset') ? asset('images/williamsreunauly.jpg') : 
                 margin-top: 4px;
             }
             .hero-wrapper {
-                justify-content: center;
-                padding-bottom: 80px;
+                justify-content: flex-start;
+                padding-top: 120px;
+                padding-bottom: 20px;
             }
         }
 
@@ -167,7 +169,10 @@ $heroImage2 = function_exists('asset') ? asset('images/williamsreunauly.jpg') : 
                 position: relative; height: 100%; display: flex; flex-direction: column; justify-content: center;
                 padding: 0 32px; cursor: pointer; border-radius: 32px; flex: 1; z-index: 2; background: transparent;
             }
-            .ab-section:hover:not(.active-section) { background-color: rgba(255, 255, 255, 0.5); }
+            .ab-section:hover:not(.active-section) { 
+                background-color: #DDDDDD; 
+                box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            }
             .ab-section.search-button-section { flex: 0.8; padding: 0 10px; justify-content: center; align-items: center; }
             .ab-divider { width: 1px; height: 32px; background-color: #DDDDDD; flex-shrink: 0; transition: opacity 0.1s; z-index: 2; }
         }
@@ -194,17 +199,18 @@ $heroImage2 = function_exists('asset') ? asset('images/williamsreunauly.jpg') : 
 
         /* --- CALENDRIER RESPONSIVE OPTIMISÉ --- */
         .inline-calendar-container input, #inline-flatpickr, .flatpickr-input { position: fixed !important; top: -1000px !important; left: -1000px !important; visibility: hidden !important; pointer-events: none !important; }
+        @keyframes popupInDownDate { from { opacity: 0; transform: translate(-50%, -10px); } to { opacity: 1; transform: translate(-50%, 0); } }
         
         .date-popup-wrapper { 
-            position: absolute; bottom: 85px; left: 50%; transform: translateX(-50%); 
+            position: absolute; top: calc(100% + 15px); left: 50%; transform: translateX(-50%); 
             background: white; border-radius: 32px; padding: 24px; 
             box-shadow: 0 20px 60px rgba(0,0,0,0.15); z-index: 200; display: none; 
             width: 850px; max-width: 95vw; /* S'adapte mieux aux mobiles */
-            animation: popupInUp 0.25s ease-out forwards; 
+            animation: popupInDownDate 0.2s ease-out forwards; 
         }
         @media (max-width: 768px) {
             .date-popup-wrapper {
-                bottom: 20px; 
+                top: calc(100% + 10px); 
                 padding: 15px;
                 border-radius: 20px;
                 width: 95%; /* Prend presque tout l'écran */
@@ -226,20 +232,22 @@ $heroImage2 = function_exists('asset') ? asset('images/williamsreunauly.jpg') : 
             .flatpickr-month { width: 100% !important; }
             .flatpickr-days { width: 100% !important; }
             .dayContainer { 
+                display: grid !important; 
+                grid-template-columns: repeat(7, 1fr) !important; 
+                justify-items: center !important;
                 width: 100% !important; 
                 min-width: 0 !important; 
                 max-width: none !important; 
-                justify-content: space-around !important; 
             }
-            .flatpickr-weekday-container { width: 100% !important; max-width: none !important; }
+            .flatpickr-weekdaycontainer { width: 100% !important; max-width: none !important; }
             .flatpickr-weekday { flex: 1 !important; }
         }
 
         /* CSS DESKTOP STANDARD */
         @media (min-width: 769px) {
             .flatpickr-month { height: 40px !important; overflow: visible !important; width: 320px !important; flex-shrink: 0 !important; }
-            .dayContainer { display: flex !important; flex-wrap: wrap !important; justify-content: space-around !important; width: 320px !important; min-width: 320px !important; max-width: 320px !important; padding: 0 !important; margin: 0 !important; outline: none !important; flex-shrink: 0 !important; }
-            .flatpickr-weekday-container { display: flex !important; width: 320px !important; max-width: 320px !important; justify-content: space-between !important; flex-shrink: 0 !important; }
+            .dayContainer { display: grid !important; grid-template-columns: repeat(7, 1fr) !important; justify-items: center !important; width: 320px !important; min-width: 320px !important; max-width: 320px !important; padding: 0 !important; margin: 0 !important; outline: none !important; flex-shrink: 0 !important; }
+            .flatpickr-weekdaycontainer { display: flex !important; width: 320px !important; max-width: 320px !important; justify-content: space-between !important; flex-shrink: 0 !important; }
         }
 
         .flatpickr-current-month { font-size: 16px !important; font-weight: 700 !important; padding-top: 0 !important; width: 100% !important; left: 0 !important; }
@@ -248,7 +256,7 @@ $heroImage2 = function_exists('asset') ? asset('images/williamsreunauly.jpg') : 
         .flatpickr-weekdays { display: flex !important; width: auto !important; justify-content: center !important; gap: 30px !important; margin-bottom: 10px; flex-shrink: 0 !important; overflow: hidden !important; }
         
         .flatpickr-weekday { font-weight: 600 !important; color: #717171 !important; font-size: 12px !important; text-align: center !important; flex: 1 !important; display: block !important; }
-        .flatpickr-day { width: 14.28% !important; height: 40px !important; line-height: 40px !important; margin: 0 !important; border-radius: 50% !important; border: 1px solid transparent !important; font-weight: 500 !important; font-size: 14px !important; max-width: 40px !important; }
+        .flatpickr-day { width: 40px !important; height: 40px !important; line-height: 40px !important; margin: 0 !important; border-radius: 50% !important; border: 1px solid transparent !important; font-weight: 500 !important; font-size: 14px !important; max-width: 40px !important; display: flex !important; align-items: center !important; justify-content: center !important; }
         .flatpickr-day.selected, .flatpickr-day.startRange, .flatpickr-day.endRange { background: #000 !important; color: #fff !important; border-color: #000 !important; }
         .flatpickr-day.inRange { background: #F3F3F3 !important; border-color: #F3F3F3 !important; box-shadow: -5px 0 0 #F3F3F3, 5px 0 0 #F3F3F3 !important; color: #000 !important; border-radius: 0 !important; }
         .flatpickr-day.today { border-color: transparent !important; font-weight: 900 !important; }
@@ -258,15 +266,17 @@ $heroImage2 = function_exists('asset') ? asset('images/williamsreunauly.jpg') : 
         .flatpickr-next-month { right: 0 !important; }
 
         /* POPUPS LIEU */
+        @keyframes popupInDownLoc { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+
         .location-popup-wrapper { 
-            position: absolute; bottom: 85px; left: 0; width: 420px; background: white; border-radius: 32px; padding: 24px 0; 
-            box-shadow: 0 20px 60px rgba(0,0,0,0.15); z-index: 200; display: none; animation: popupInUp 0.25s ease-out forwards; overflow: hidden; 
+            position: absolute; top: calc(100% + 15px); left: 0; width: 420px; background: white; border-radius: 32px; padding: 24px 0; 
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15); z-index: 200; display: none; animation: popupInDownLoc 0.2s ease-out forwards; overflow: hidden; 
         }
         @media (max-width: 768px) {
-            .location-popup-wrapper { width: 100%; bottom: 10px; border-radius: 20px; }
+            .location-popup-wrapper { width: 100%; top: calc(100% + 10px); border-radius: 20px; }
         }
 
-        .loc-title { padding: 0 24px 12px 24px; font-size: 12px; font-weight: 700; color: #717171; text-transform: uppercase; letter-spacing: 0.5px; }
+        .loc-title { padding: 0 24px 12px 24px; font-size: 14px; font-weight: 500; color: #222; letter-spacing: 0; }
         .loc-suggestion { display: flex; align-items: center; padding: 12px 24px; cursor: pointer; transition: background 0.1s; }
         .loc-suggestion:hover { background: #f7f7f7; }
         .loc-icon-bg { background: #F1F1F1; min-width: 48px; height: 48px; border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-right: 16px; }
@@ -342,37 +352,19 @@ $heroImage2 = function_exists('asset') ? asset('images/williamsreunauly.jpg') : 
         .popup-tabs { display: none; }
     </style>
 </head>
-<body>
+<body class="flex flex-col min-h-screen">
 
-<div class="w-full overflow-x-hidden font-sans bg-white" onclick="closePopupsOnClickOutside(event)">
+<div class="w-full overflow-x-hidden font-sans bg-black flex-1" onclick="closePopupsOnClickOutside(event)">
 
-    <section id="hero-section" class="hero-wrapper relative w-full flex flex-col items-center overflow-visible pb-[40px] md:pb-[40px]">
+    <section id="hero-section" class="hero-wrapper relative w-full flex flex-col items-center overflow-visible">
         <div id="slider-container" class="absolute inset-0 w-full h-full pointer-events-none">
             <div class="hero-shadow-overlay"></div>
             <div id="slide-video-layer" class="hero-slide slide-visible absolute inset-0 w-full h-full bg-cover bg-center" style="background-image: url('<?php echo function_exists('asset') ? asset('images/2ff256d5c8.webp') : 'images/2ff256d5c8.webp'; ?>');"></div>
             <div id="slide-image-layer" class="hero-slide slide-hidden absolute inset-0 w-full h-full bg-cover bg-center transition-all duration-1000" style="background-image: url('<?php echo function_exists('asset') ? asset('images/williamsreunauly.jpg') : 'images/williamsreunauly.jpg'; ?>');"></div>
         </div>
-        
-        <div class="relative w-full z-40 max-w-[1440px] mx-auto px-4 md:px-12 flex flex-col items-center justify-end h-full md:pb-10">
+        <div class="relative w-full z-40 max-w-[1440px] mx-auto px-4 md:px-12 flex flex-col items-center justify-end flex-1 w-full md:pb-10">
             
-            <div class="text-center w-full mb-6 md:mb-8 drop-shadow-lg mt-auto">
-                <p id="hero-subtitle" class="text-xs md:text-sm font-medium mb-2 tracking-widest text-white opacity-90">
-                    L'élégance et la performance
-                </p>
-                <h1 id="hero-title" class="text-xl md:text-3xl lg:text-4xl mb-6 font-bold tracking-wide text-white" style="font-family: 'FuturaLT', sans-serif;">
-                    Louez bien plus<br class="md:hidden"> qu'une voiture.
-                </h1>
-                <a href="<?php echo function_exists('route') ? route('vehicules.flotte') : '#'; ?>" class="inline-block border-b border-white pb-1 hover:text-gray-300 hover:border-gray-300 transition text-sm tracking-widest text-white">
-                    Découvrir le catalogue
-                </a>
-            </div>
-
             <div class="ab-search-wrapper" onclick="event.stopPropagation()">
-                
-                <div class="ab-tabs">
-                    <div class="ab-tab-link active" id="tab-voiture" onclick="switchTab('voiture')">Voitures</div>
-                    <div class="ab-tab-link" id="tab-utilitaire" onclick="switchTab('utilitaire')">Utilitaires</div>
-                </div>
 
                 <?php if(isset($errors) && $errors->any()): ?>
                     <div class="bg-red-500 text-white p-4 rounded-xl mb-4 mx-auto max-w-lg shadow-lg">
@@ -384,7 +376,8 @@ $heroImage2 = function_exists('asset') ? asset('images/williamsreunauly.jpg') : 
                     </div>
                 <?php endif; ?>
 
-                <form action="<?php echo route('vehicules.flotte'); ?>" method="GET" id="search-form">
+                <form action="<?php echo route('location.search.results'); ?>" method="POST" id="search-form">
+                    <?php echo csrf_field(); ?>
                     <input type="hidden" name="type_vehicule" id="type_vehicule" value="voiture">
                     <input type="hidden" name="date_debut" id="real_date_debut">
                     <input type="hidden" name="date_fin" id="real_date_fin">
@@ -396,7 +389,7 @@ $heroImage2 = function_exists('asset') ? asset('images/williamsreunauly.jpg') : 
                         <div class="highlight-blob" id="blob"></div>
 
                         <div class="ab-section group" id="loc-section" onclick="moveBlob(this); closeDatePopup(); openLocationPopup()">
-                            <label class="ab-label">Lieu</label>
+                            <label class="ab-label">Destination</label>
                             <input type="text" id="pickup_location" name="pickup_location" class="ab-input text-black" placeholder="Départ ?" autocomplete="off" required>
                         </div>
                         
@@ -409,81 +402,271 @@ $heroImage2 = function_exists('asset') ? asset('images/williamsreunauly.jpg') : 
 
                         <div class="ab-divider"></div>
 
-                        <div class="ab-section search-button-section group" id="driver-section" onclick="moveBlob(this)">
-                            <button type="submit" class="ab-search-btn expanded">
+                        <div class="ab-section search-button-section group !flex-row !justify-between !items-center !p-2" style="flex: 1.2" id="passenger-section" onclick="moveBlob(this); closeDatePopup(); closeLocationPopup(); togglePassengerPopup()">
+                            <div class="flex-grow pl-4 pr-2 flex flex-col justify-center">
+                                <label class="ab-label">Voyageurs</label>
+                                <input type="text" id="display-passengers" class="ab-input cursor-pointer text-black" placeholder="Ajouter des..." readonly>
+                            </div>
+                            <button type="submit" class="ab-search-btn !w-auto !px-6 shrink-0 h-10 md:h-12 rounded-full">
                                 <i class="fa-solid fa-magnifying-glass"></i>
-                                <span>Rechercher</span>
+                                <span class="hidden md:inline">Rechercher</span>
                             </button>
                         </div>
                     </div>
                 </form>
 
-                <div id="location-popup" class="location-popup-wrapper" onclick="event.stopPropagation()">
-                    <div class="loc-title">Destinations populaires</div>
+                <div id="passenger-popup" class="location-popup-wrapper" onclick="event.stopPropagation()" style="display: none; padding: 24px; width: 380px; max-width: 95vw; right: 0; left: auto; transform: none; top: calc(100% + 15px); max-height: 450px; overflow-y: auto;">
+                    <!-- Adultes -->
+                    <div class="flex justify-between items-center py-4 border-b border-[#EBEBEB]">
+                        <div>
+                            <div class="text-[16px] font-semibold text-[#222222]">Adultes</div>
+                            <div class="text-[14px] text-[#717171]">13 ans et plus</div>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <button type="button" class="w-8 h-8 rounded-full border border-[#B0B0B0] flex items-center justify-center text-[#717171] hover:border-[#222222] hover:text-[#222222]" onclick="updatePassenger('adults', -1)">
+                                <i class="fa-solid fa-minus text-[12px]"></i>
+                            </button>
+                            <span id="count-adults" class="text-[16px] text-[#222222] w-4 text-center">0</span>
+                            <button type="button" class="w-8 h-8 rounded-full border border-[#B0B0B0] flex items-center justify-center text-[#717171] hover:border-[#222222] hover:text-[#222222]" onclick="updatePassenger('adults', 1)">
+                                <i class="fa-solid fa-plus text-[12px]"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <!-- Enfants -->
+                    <div class="flex justify-between items-center py-4 border-b border-[#EBEBEB]">
+                        <div>
+                            <div class="text-[16px] font-semibold text-[#222222]">Enfants</div>
+                            <div class="text-[14px] text-[#717171]">De 2 à 12 ans</div>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <button type="button" class="w-8 h-8 rounded-full border border-[#B0B0B0] flex items-center justify-center text-[#717171] hover:border-[#222222] hover:text-[#222222]" onclick="updatePassenger('children', -1)">
+                                <i class="fa-solid fa-minus text-[12px]"></i>
+                            </button>
+                            <span id="count-children" class="text-[16px] text-[#222222] w-4 text-center">0</span>
+                            <button type="button" class="w-8 h-8 rounded-full border border-[#B0B0B0] flex items-center justify-center text-[#717171] hover:border-[#222222] hover:text-[#222222]" onclick="updatePassenger('children', 1)">
+                                <i class="fa-solid fa-plus text-[12px]"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <!-- Bébés -->
+                    <div class="flex justify-between items-center py-4 border-b border-[#EBEBEB]">
+                        <div>
+                            <div class="text-[16px] font-semibold text-[#222222]">Bébés</div>
+                            <div class="text-[14px] text-[#717171]">- de 2 ans</div>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <button type="button" class="w-8 h-8 rounded-full border border-[#B0B0B0] flex items-center justify-center text-[#717171] hover:border-[#222222] hover:text-[#222222]" onclick="updatePassenger('infants', -1)">
+                                <i class="fa-solid fa-minus text-[12px]"></i>
+                            </button>
+                            <span id="count-infants" class="text-[16px] text-[#222222] w-4 text-center">0</span>
+                            <button type="button" class="w-8 h-8 rounded-full border border-[#B0B0B0] flex items-center justify-center text-[#717171] hover:border-[#222222] hover:text-[#222222]" onclick="updatePassenger('infants', 1)">
+                                <i class="fa-solid fa-plus text-[12px]"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <!-- Animaux -->
+                    <div class="flex justify-between items-center py-4">
+                        <div>
+                            <div class="text-[16px] font-semibold text-[#222222]">Animaux domestiques</div>
+                            <a href="#" class="text-[14px] text-[#717171] underline font-medium">Vous voyagez avec un animal<br>d'assistance ?</a>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <button type="button" class="w-8 h-8 rounded-full border border-[#B0B0B0] flex items-center justify-center text-[#717171] hover:border-[#222222] hover:text-[#222222]" onclick="updatePassenger('pets', -1)">
+                                <i class="fa-solid fa-minus text-[12px]"></i>
+                            </button>
+                            <span id="count-pets" class="text-[16px] text-[#222222] w-4 text-center">0</span>
+                            <button type="button" class="w-8 h-8 rounded-full border border-[#B0B0B0] flex items-center justify-center text-[#717171] hover:border-[#222222] hover:text-[#222222]" onclick="updatePassenger('pets', 1)">
+                                <i class="fa-solid fa-plus text-[12px]"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="location-popup" class="location-popup-wrapper" onclick="event.stopPropagation()" style="height: auto; max-height: 450px; overflow-y: auto;">
+                    <div class="loc-title">Suggestions de destinations</div>
                     
-                    <div class="loc-suggestion" onclick="selectLocation('Mâcon')">
-                        <div class="loc-icon-bg"><i class="fa-solid fa-location-dot"></i></div>
+                    <div class="loc-suggestion" onclick="selectLocation('À proximité')">
+                        <div class="loc-icon-bg" style="background-color: #f2f5fa;"><i class="fa-solid fa-location-arrow text-[#2563eb]"></i></div>
                         <div class="loc-text">
-                            <span class="loc-city">Mâcon</span>
+                            <span class="loc-city">À proximité</span>
+                            <span class="loc-desc">Découvrez les options à proximité</span>
                         </div>
                     </div>
                     
-                    <div class="loc-suggestion" onclick="selectLocation('Châlon')">
-                        <div class="loc-icon-bg"><i class="fa-solid fa-location-dot"></i></div>
+                    <div class="loc-suggestion" onclick="selectLocation('Paris, Île-de-France')">
+                        <div class="loc-icon-bg" style="background-color: #f3f4f6;"><i class="fa-solid fa-monument text-[#1e3a8a]"></i></div>
                         <div class="loc-text">
-                            <span class="loc-city">Châlon</span>
-                        </div>
-                    </div>
-                    
-                    <div class="loc-suggestion" onclick="selectLocation('Chez Nathan')">
-                        <div class="loc-icon-bg"><i class="fa-solid fa-location-dot"></i></div>
-                        <div class="loc-text">
-                            <span class="loc-city">Chez Nathan</span>
-                        </div>
-                    </div>
-                    
-                    <div class="loc-suggestion" onclick="selectLocation('Chez Yanis')">
-                        <div class="loc-icon-bg"><i class="fa-solid fa-location-dot"></i></div>
-                        <div class="loc-text">
-                            <span class="loc-city">Chez Yanis</span>
+                            <span class="loc-city">Paris, Île-de-France</span>
+                            <span class="loc-desc">Célèbre pour des sites comme : Tour Eiffel</span>
                         </div>
                     </div>
 
-                    <div class="loc-suggestion" onclick="selectLocation('Paris')">
-                        <div class="loc-icon-bg"><i class="fa-solid fa-location-dot"></i></div>
+                    <div class="loc-suggestion" onclick="selectLocation('Marseille, Provence-Alpes-Côte d\'Azur')">
+                        <div class="loc-icon-bg" style="background-color: #fbf7f4;"><i class="fa-solid fa-water text-[#92400e]"></i></div>
                         <div class="loc-text">
-                            <span class="loc-city">Paris</span>
+                            <span class="loc-city">Marseille, Provence-Alpes-Côte d'Azur</span>
+                            <span class="loc-desc">Pour son front de mer incontournable</span>
+                        </div>
+                    </div>
+
+                    <div class="loc-suggestion" onclick="selectLocation('Marrakech')">
+                        <div class="loc-icon-bg" style="background-color: #f4f6fb;"><i class="fa-solid fa-mosque text-[#1e40af]"></i></div>
+                        <div class="loc-text">
+                            <span class="loc-city">Marrakech</span>
+                            <span class="loc-desc">Pour son architecture époustouflante</span>
+                        </div>
+                    </div>
+
+                    <div class="loc-suggestion" onclick="selectLocation('Lyon, Auvergne-Rhône-Alpes')">
+                        <div class="loc-icon-bg" style="background-color: #f7f6f2;"><i class="fa-solid fa-utensils text-[#78350f]"></i></div>
+                        <div class="loc-text">
+                            <span class="loc-city">Lyon, Auvergne-Rhône-Alpes</span>
+                            <span class="loc-desc">Pour sa gastronomie exceptionnelle</span>
+                        </div>
+                    </div>
+
+                    <div class="loc-suggestion" onclick="selectLocation('Rouen, Normandie')">
+                        <div class="loc-icon-bg" style="background-color: #fdf4f4;"><i class="fa-solid fa-church text-[#ef4444]"></i></div>
+                        <div class="loc-text">
+                            <span class="loc-city">Rouen, Normandie</span>
+                            <span class="loc-desc">Célèbre pour des sites comme : Cathédrale Notre-Dame de Rouen</span>
+                        </div>
+                    </div>
+
+                    <div class="loc-suggestion" onclick="selectLocation('Londres')">
+                        <div class="loc-icon-bg" style="background-color: #f7f6f2;"><i class="fa-brands fa-fort-awesome text-[#78350f]"></i></div>
+                        <div class="loc-text">
+                            <span class="loc-city">Londres</span>
+                            <span class="loc-desc">Pour sa vie nocturne animée</span>
                         </div>
                     </div>
                 </div>
 
                 <div id="airbnb-date-popup" class="date-popup-wrapper" onclick="event.stopPropagation()">
+                    
+                    <!-- Switcher Dates / Flexible -->
+                    <div class="flex justify-center mb-6">
+                        <div class="bg-[#EBEBEB] p-1 rounded-full inline-flex">
+                            <button id="btn-tab-dates" class="bg-white rounded-full px-6 py-2 text-[14px] font-semibold text-[#222222] shadow-sm transition-all" onclick="toggleDateView('dates')">Dates</button>
+                            <button id="btn-tab-flexible" class="rounded-full px-6 py-2 text-[14px] font-medium text-[#717171] hover:text-[#222222] transition-all" onclick="toggleDateView('flexible')">Flexible</button>
+                        </div>
+                    </div>
+
+                    <div id="view-dates-container">
+
                     <div id="view-dates" class="view-content active">
                         <div class="inline-calendar-container">
                             <input type="hidden" id="inline-flatpickr">
                         </div>
                     </div>
 
-                    <div class="time-selector-footer">
-                        <div class="time-group">
-                            <span class="time-label">Heure départ :</span>
-                            <select id="time-start-select" class="time-select" onchange="syncDataToBackend()">
-                                <?php foreach($heures as $h): ?>
-                                    <option value="<?php echo $h; ?>" <?php echo $h == '09:00' ? 'selected' : ''; ?>><?php echo $h; ?></option>
-                                <?php endforeach; ?>
-                            </select>
+                    <!-- Sélecteurs inférieurs (façon Airbnb) -->
+                    <div class="flex justify-center mt-6">
+                        <div class="flex items-center border border-[#DDDDDD] rounded-2xl overflow-hidden w-full max-w-[400px]">
+                            <div class="flex-1 px-4 py-2 border-r border-[#DDDDDD] relative cursor-pointer hover:bg-gray-50 transition-colors">
+                                <label class="block text-[11px] font-semibold text-[#717171] cursor-pointer">Arrivée</label>
+                                <div class="flex items-center justify-between">
+                                    <span id="display-time-start" class="text-[14px] text-[#222222] font-medium">09:00</span>
+                                    <i class="fa-solid fa-chevron-down text-[12px] text-[#717171]"></i>
+                                </div>
+                                <select id="time-start-select" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer" onchange="document.getElementById('display-time-start').innerText = this.value; syncDataToBackend()">
+                                    <?php foreach($heures as $h): ?>
+                                        <option value="<?php echo $h; ?>" <?php echo $h == '09:00' ? 'selected' : ''; ?>><?php echo $h; ?></option>
+                                    <?php endforeach; ?>
+                                </select>
+                            </div>
+                            <div class="flex-1 px-4 py-2 relative cursor-pointer hover:bg-gray-50 transition-colors">
+                                <label class="block text-[11px] font-semibold text-[#717171] cursor-pointer">Départ</label>
+                                <div class="flex items-center justify-between">
+                                    <span id="display-time-end" class="text-[14px] text-[#222222] font-medium">18:00</span>
+                                    <i class="fa-solid fa-chevron-down text-[12px] text-[#717171]"></i>
+                                </div>
+                                <select id="time-end-select" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer" onchange="document.getElementById('display-time-end').innerText = this.value; syncDataToBackend()">
+                                    <?php foreach($heures as $h): ?>
+                                        <option value="<?php echo $h; ?>" <?php echo $h == '18:00' ? 'selected' : ''; ?>><?php echo $h; ?></option>
+                                    <?php endforeach; ?>
+                                </select>
+                            </div>
+                    </div>
+                    </div> <!-- Fin de view-dates-container -->
+
+                    <div id="view-flexible" style="display: none; padding-bottom: 10px;">
+                        <div class="text-center mb-8">
+                            <h3 class="text-[16px] font-semibold text-[#222222] mb-4">Quelle sera la durée de votre séjour ?</h3>
+                            <div class="flex justify-center gap-3">
+                                <button class="px-5 py-2 border border-[#DDDDDD] rounded-full text-[14px] font-medium text-[#222222] hover:border-black transition-colors focus:border-black">Un week-end</button>
+                                <button class="px-5 py-2 border border-[#DDDDDD] rounded-full text-[14px] font-medium text-[#222222] hover:border-black transition-colors focus:border-black">Une semaine</button>
+                                <button class="px-5 py-2 border border-[#DDDDDD] rounded-full text-[14px] font-medium text-[#222222] hover:border-black transition-colors focus:border-black">Un mois</button>
+                            </div>
                         </div>
-                        <div class="time-group">
-                            <span class="time-label">Heure retour :</span>
-                            <select id="time-end-select" class="time-select" onchange="syncDataToBackend()">
-                                <?php foreach($heures as $h): ?>
-                                    <option value="<?php echo $h; ?>" <?php echo $h == '18:00' ? 'selected' : ''; ?>><?php echo $h; ?></option>
-                                <?php endforeach; ?>
-                            </select>
+                        <div class="text-center relative group">
+                            <h3 class="text-[16px] font-semibold text-[#222222] mb-4">Quand souhaitez-vous partir ?</h3>
+                            <div class="flex overflow-x-auto gap-3 pb-4 px-2 snap-x hide-scrollbar" style="scrollbar-width: none;">
+                                <button class="snap-start flex-shrink-0 w-[110px] h-[130px] flex flex-col justify-center items-center border border-[#DDDDDD] rounded-2xl hover:border-black transition-colors focus:border-black">
+                                    <i class="fa-regular fa-calendar text-2xl text-[#222222] mb-2"></i>
+                                    <span class="text-[14px] font-semibold text-[#222222]">Octobre</span>
+                                    <span class="text-[12px] text-[#717171]">2026</span>
+                                </button>
+                                <button class="snap-start flex-shrink-0 w-[110px] h-[130px] flex flex-col justify-center items-center border border-[#DDDDDD] rounded-2xl hover:border-black transition-colors focus:border-black">
+                                    <i class="fa-regular fa-calendar text-2xl text-[#222222] mb-2"></i>
+                                    <span class="text-[14px] font-semibold text-[#222222]">Novembre</span>
+                                    <span class="text-[12px] text-[#717171]">2026</span>
+                                </button>
+                                <button class="snap-start flex-shrink-0 w-[110px] h-[130px] flex flex-col justify-center items-center border border-[#DDDDDD] rounded-2xl hover:border-black transition-colors focus:border-black">
+                                    <i class="fa-regular fa-calendar text-2xl text-[#222222] mb-2"></i>
+                                    <span class="text-[14px] font-semibold text-[#222222]">Décembre</span>
+                                    <span class="text-[12px] text-[#717171]">2026</span>
+                                </button>
+                                <button class="snap-start flex-shrink-0 w-[110px] h-[130px] flex flex-col justify-center items-center border border-[#DDDDDD] rounded-2xl hover:border-black transition-colors focus:border-black">
+                                    <i class="fa-regular fa-calendar text-2xl text-[#222222] mb-2"></i>
+                                    <span class="text-[14px] font-semibold text-[#222222]">Janvier</span>
+                                    <span class="text-[12px] text-[#717171]">2027</span>
+                                </button>
+                                <button class="snap-start flex-shrink-0 w-[110px] h-[130px] flex flex-col justify-center items-center border border-[#DDDDDD] rounded-2xl hover:border-black transition-colors focus:border-black">
+                                    <i class="fa-regular fa-calendar text-2xl text-[#222222] mb-2"></i>
+                                    <span class="text-[14px] font-semibold text-[#222222]">Février</span>
+                                    <span class="text-[12px] text-[#717171]">2027</span>
+                                </button>
+                                <button class="snap-start flex-shrink-0 w-[110px] h-[130px] flex flex-col justify-center items-center border border-[#DDDDDD] rounded-2xl hover:border-black transition-colors focus:border-black">
+                                    <i class="fa-regular fa-calendar text-2xl text-[#222222] mb-2"></i>
+                                    <span class="text-[14px] font-semibold text-[#222222]">Mars</span>
+                                    <span class="text-[12px] text-[#717171]">2027</span>
+                                </button>
+                            </div>
+                            <div class="absolute right-0 top-1/2 -translate-y-1/2 translate-x-4 bg-white border border-gray-200 rounded-full w-8 h-8 flex items-center justify-center shadow-sm cursor-pointer hover:shadow-md transition-shadow hidden md:flex">
+                                <i class="fa-solid fa-chevron-right text-sm"></i>
+                            </div>
                         </div>
                     </div>
                 </div>
 
+        </div>
+
+        <div class="absolute top-1/2 -translate-y-1/2 left-4 md:left-8 max-w-[280px] lg:max-w-sm z-50 text-white/90 text-xs md:text-sm leading-relaxed hidden md:block">
+            Le Ciao Kombucha saveur Dragon allie la douceur exotique du fruit du dragon à la fraîcheur légère du thé fermenté. Une boisson peu sucrée, naturellement pétillante, pour une pause tropicale extrêmement rafraîchissante. Grâce à sa fermentation naturelle, il regorge de probiotiques bénéfiques à l'équilibre de votre flore intestinale.
+        </div>
+
+        <!-- Glassmorphism Card (Right) -->
+        <div class="absolute right-0 md:right-2 top-1/2 -translate-y-1/2 z-[60] w-[300px] rounded-[32px] bg-white/70 backdrop-blur-xl border border-white/60 shadow-[0_8px_30px_rgb(0,0,0,0.12)] overflow-hidden hidden xl:block pb-4">
+            <!-- Header -->
+            <div class="flex justify-between items-center p-6 pb-2">
+                <div class="flex items-center">
+                    <span class="font-black text-3xl tracking-tighter text-[#2D2422] uppercase" style="font-family: Impact, sans-serif;">CIAO</span>
+                    <span class="text-[9px] font-bold uppercase tracking-widest text-[#2D2422] ml-1" style="writing-mode: vertical-rl; transform: rotate(180deg);">Kombucha</span>
+                </div>
+                <div class="w-10 h-10 bg-[#2D2422] rounded-full flex justify-center items-center cursor-pointer hover:bg-black transition-colors">
+                    <i class="fa-solid fa-bars text-white text-sm"></i>
+                </div>
+            </div>
+            
+            <!-- Body -->
+            <div class="px-6 text-center mt-4">
+                <p class="text-[#333] text-[15px] leading-[1.6] font-serif mb-6 text-justify">
+                    J'ai découvert le Kombucha en Asie, et ça m'a énormément aidé à diminuer ma consommation quotidienne de sodas. Je me suis donné pour mission d'en créer un au goût le plus accessible, afin de populariser ce type de boisson au plus grand nombre : c'est comme ça qu'est né Ciao Kombucha !
+                </p>
+                <div class="flex justify-center mb-2">
+                    <span style="font-family: 'Brush Script MT', 'Comic Sans MS', cursive; font-size: 46px; color: #2D2422; transform: rotate(-8deg); display: inline-block; line-height: 1;">Squeezie</span>
+                </div>
             </div>
         </div>
 
@@ -494,6 +677,8 @@ $heroImage2 = function_exists('asset') ? asset('images/williamsreunauly.jpg') : 
             <div class="hero-indicator w-1.5 h-1.5 bg-white/40 rounded-full transition-all duration-500" onclick="goToSlide(3)"></div>
         </div>
     </section>
+
+
 
     <div id="modal-lld" class="modal-overlay z-[10000]">
         <div class="modal-content text-center py-10 px-8 max-w-[90vw] md:max-w-[600px] liquid-card">
@@ -565,13 +750,13 @@ $heroImage2 = function_exists('asset') ? asset('images/williamsreunauly.jpg') : 
 
     <div id="credits-overlay" class="credits-overlay" onclick="event.stopPropagation()">
         <div class="credits-modal">
-            <a onclick="closeCredits()" class="credits-close-top">Continuer vers le site</a>
+
             <h2 class="credits-title">Bienvenue sur notre plateforme !</h2>
             <p class="credits-text">
 Vous explorez ici une version de démonstration d’un projet développé dans le cadre d’un projet étudiant. Nous espérons que vous apprécierez votre visite et que vous trouverez l’expérience claire et agréable. Merci pour votre intérêt !</p>
             <div class="credits-profiles">
                 <a href="https://www.linkedin.com/in/yanisbenkrouidem" class="profile-link">YANIS BENKROUIDEM (Architecture & Développement)</a>
-                <a href="https://www.linkedin.com/in/nathanheu" class="profile-link">NATHAN HEU (Documentation)</a>
+
             </div>
             <div class="credits-actions">
                 <button onclick="closeCredits()" class="credits-btn-black">ACCÉDER AU PROJET</button>
@@ -579,6 +764,8 @@ Vous explorez ici une version de démonstration d’un projet développé dans l
         </div>
     </div>
 </div>
+
+@include('layouts.footer')
 
 <script>
 // --- LOGIQUE ANIMATION BLOB ---
@@ -629,6 +816,26 @@ function syncDataToBackend() {
     }
 }
 
+// --- GESTION DES ONGLETS CALENDRIER ---
+function toggleDateView(view) {
+    const btnDates = document.getElementById('btn-tab-dates');
+    const btnFlexible = document.getElementById('btn-tab-flexible');
+    const viewDatesContainer = document.getElementById('view-dates-container');
+    const viewFlexible = document.getElementById('view-flexible');
+    
+    if (view === 'dates') {
+        btnDates.className = "bg-white rounded-full px-6 py-2 text-[14px] font-semibold text-[#222222] shadow-sm transition-all";
+        btnFlexible.className = "rounded-full px-6 py-2 text-[14px] font-medium text-[#717171] hover:text-[#222222] transition-all";
+        viewDatesContainer.style.display = 'block';
+        viewFlexible.style.display = 'none';
+    } else {
+        btnFlexible.className = "bg-white rounded-full px-6 py-2 text-[14px] font-semibold text-[#222222] shadow-sm transition-all";
+        btnDates.className = "rounded-full px-6 py-2 text-[14px] font-medium text-[#717171] hover:text-[#222222] transition-all";
+        viewDatesContainer.style.display = 'none';
+        viewFlexible.style.display = 'block';
+    }
+}
+
 // --- INITIALISATION FLATPICKR RESPONSIVE ---
 // Détection du mobile pour ajuster le nombre de mois affichés
 const isMobile = window.innerWidth <= 768;
@@ -643,9 +850,12 @@ const calendar = flatpickr("#inline-flatpickr", {
     onChange: function(selectedDates) { syncDataToBackend(); }
 });
 
+const passengerPopup = document.getElementById('passenger-popup');
+
 // --- GESTION DES POPUPS ---
 function toggleDatePopup() {
     closeLocationPopup();
+    closePassengerPopup();
     if (datePopup.style.display === 'block') {
         datePopup.style.display = 'none';
         document.getElementById('date-section').classList.remove('active-section');
@@ -657,9 +867,26 @@ function closeDatePopup() { datePopup.style.display = 'none'; }
 
 function openLocationPopup() {
     closeDatePopup();
+    closePassengerPopup();
     locationPopup.style.display = 'block';
 }
 function closeLocationPopup() { locationPopup.style.display = 'none'; }
+
+function togglePassengerPopup() {
+    closeLocationPopup();
+    closeDatePopup();
+    if (passengerPopup.style.display === 'block') {
+        passengerPopup.style.display = 'none';
+        document.getElementById('passenger-section').classList.remove('active-section');
+    } else {
+        passengerPopup.style.display = 'block';
+    }
+}
+function closePassengerPopup() {
+    if (passengerPopup) passengerPopup.style.display = 'none';
+    const passengerSection = document.getElementById('passenger-section');
+    if (passengerSection) passengerSection.classList.remove('active-section');
+}
 
 function selectLocation(name) {
     document.getElementById('pickup_location').value = name;
@@ -670,11 +897,47 @@ function closePopupsOnClickOutside(event) {
     // Vérification basique pour ne pas fermer si on clique DANS la popup
     const isClickInsideDate = datePopup.contains(event.target);
     const isClickInsideLoc = locationPopup.contains(event.target);
+    const isClickInsidePassenger = passengerPopup && passengerPopup.contains(event.target);
     const isClickInsideSearch = document.querySelector('.ab-search-wrapper').contains(event.target);
 
-    if (!isClickInsideDate && !isClickInsideLoc && !isClickInsideSearch) {
+    if (!isClickInsideDate && !isClickInsideLoc && !isClickInsidePassenger && !isClickInsideSearch) {
         closeDatePopup();
         closeLocationPopup();
+        closePassengerPopup();
+    }
+}
+
+// --- GESTION DES VOYAGEURS ---
+let passengers = { adults: 0, children: 0, infants: 0, pets: 0 };
+
+function updatePassenger(type, delta) {
+    let newValue = passengers[type] + delta;
+    if (newValue < 0) newValue = 0;
+    
+    // Adultes minimum si enfants ou bébés
+    if ((type === 'children' || type === 'infants') && newValue > 0 && passengers.adults === 0) {
+        passengers.adults = 1;
+        document.getElementById('count-adults').innerText = passengers.adults;
+    }
+
+    passengers[type] = newValue;
+    document.getElementById(`count-${type}`).innerText = passengers[type];
+    
+    updateDisplayPassengers();
+}
+
+function updateDisplayPassengers() {
+    const totalVoyageurs = passengers.adults + passengers.children;
+    let parts = [];
+    if (totalVoyageurs > 0) parts.push(`${totalVoyageurs} voyageur${totalVoyageurs > 1 ? 's' : ''}`);
+    if (passengers.infants > 0) parts.push(`${passengers.infants} bébé${passengers.infants > 1 ? 's' : ''}`);
+    if (passengers.pets > 0) parts.push(`${passengers.pets} animal`);
+
+    const display = document.getElementById('display-passengers');
+    if (parts.length > 0) {
+        display.value = parts.join(', ');
+    } else {
+        display.value = "";
     }
 }
 

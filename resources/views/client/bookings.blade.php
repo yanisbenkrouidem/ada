@@ -98,7 +98,6 @@
             <a href="{{ route('client.profile') }}" class="sub-nav-link">Mon profil</a>
             <a href="#" class="sub-nav-link active">Mes locations</a>
             <a href="#" class="sub-nav-link">Mes factures</a>
-            <a href="#" class="sub-nav-link">Ma wishlist</a>
         </div>
     </div>
 

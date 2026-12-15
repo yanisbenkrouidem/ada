@@ -16,30 +16,6 @@ if (session()->has('client_id')) {
         $headerNom = strtoupper($clientDB->nom);
     }
 }
-
-// --- LOGIQUE PANIER SIDEBAR ---
-$sidebarPaniers = collect([]);
-$cartCount = 0;
-
-if (\Illuminate\Support\Facades\Schema::hasTable('paniers')) {
-    $query = \App\Models\Panier::with('vehicule.category');
-    
-    if ($isConnected) {
-        $sidebarPaniers = $query->where('client_id', $clientId)->get();
-    } else {
-        $sidebarPaniers = $query->where('session_id', session()->getId())->get();
-    }
-    
-    $cartCount = $sidebarPaniers->count();
-}
-
-// --- LOGIQUE FAVORIS (Compteur) ---
-$favorisCount = 0;
-if ($isConnected && \Illuminate\Support\Facades\Schema::hasTable('favoris')) {
-    $favorisCount = \Illuminate\Support\Facades\DB::table('favoris')
-        ->where('client_id', $clientId)
-        ->count();
-}
 ?> 
 <!DOCTYPE html>
 <html lang="fr" class="scroll-smooth">
@@ -98,10 +74,19 @@ if ($isConnected && \Illuminate\Support\Facades\Schema::hasTable('favoris')) {
         /* Style quand on SCROLLE ou au SURVOL */
         #main-header.scrolled, 
         #main-header:hover {
-            background-color: rgba(255, 255, 255, 0.95);
+            background-color: #BCE3D8;
             backdrop-filter: blur(12px);
             color: #000000;
             box-shadow: 0 4px 30px rgba(0,0,0,0.03);
+        }
+
+        .header-top-border {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            transition: border-color 0.4s ease;
+        }
+        #main-header.scrolled .header-top-border, 
+        #main-header:hover .header-top-border {
+            border-bottom: 1px solid rgba(0, 0, 0, 0.2);
         }
 
         /* --- LOGO LOGIC --- */
@@ -235,9 +220,8 @@ if ($isConnected && \Illuminate\Support\Facades\Schema::hasTable('favoris')) {
         #left-sidebar { left: 0; transform: translateX(-100%); }
         #right-sidebar { right: 0; transform: translateX(100%); }
         #contact-sidebar { right: 0; transform: translateX(100%); }
-        #cart-sidebar { right: 0; transform: translateX(100%); }
 
-        #left-sidebar.active, #right-sidebar.active, #contact-sidebar.active, #cart-sidebar.active { transform: translateX(0); }
+        #left-sidebar.active, #right-sidebar.active, #contact-sidebar.active { transform: translateX(0); }
 
         /* LIENS SIDEBAR */
         .sidebar-menu-link {
@@ -298,30 +282,7 @@ if ($isConnected && \Illuminate\Support\Facades\Schema::hasTable('favoris')) {
 
     <div id="sidebar-overlay" onclick="closeAllSidebars()" class="sidebar-overlay"></div>
 
-    <div id="left-sidebar" class="w-full md:w-[480px] flex flex-col p-6 md:p-10 shadow-2xl overflow-y-auto">
-        <button onclick="closeAllSidebars()" class="flex items-center gap-4 text-black mb-12 md:mb-16 hover:opacity-60 transition-opacity w-fit group">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="square">
-                <path d="M18 6L6 18M6 6l12 12"></path>
-            </svg>
-            <span class="text-sm font-light tracking-wide">Fermer</span>
-        </button>
-        
-        <nav class="flex flex-col gap-2">
-            <a href="<?php echo route('vehicules.flotte'); ?>" class="sidebar-menu-link group">
-                <span class="sidebar-menu-text">Véhicules</span>
-                <i class="fa-solid fa-chevron-right sidebar-arrow"></i>
-            </a>
-            <a href="<?php echo route('agences.liste'); ?>" class="sidebar-menu-link group">
-                <span class="sidebar-menu-text">Agences</span>
-                <i class="fa-solid fa-chevron-right sidebar-arrow"></i>
-            </a>
-            </nav>
 
-        <div class="mt-auto pt-8 border-t border-gray-100">
-            <p class="text-xs text-gray-400 mb-2">Besoin d'aide ?</p>
-            <p class="text-sm text-black cursor-pointer hover:underline" onclick="openContactSidebar()">Contactez-nous</p>
-        </div>
-    </div>
 
     <div id="right-sidebar" class="w-full md:w-[480px] flex flex-col p-6 md:p-10 shadow-2xl overflow-y-auto">
         <div class="flex justify-between items-center mb-12 md:mb-16">
@@ -348,10 +309,6 @@ if ($isConnected && \Illuminate\Support\Facades\Schema::hasTable('favoris')) {
                     <nav class="flex flex-col gap-4">
                         <a href="<?php echo route('client.profile'); ?>" class="sidebar-menu-link group">
                             <span class="sidebar-menu-text">Mon Tableau de Bord</span>
-                            <i class="fa-solid fa-chevron-right sidebar-arrow"></i>
-                        </a>
-                        <a href="<?php echo route('favoris.index'); ?>" class="sidebar-menu-link group">
-                            <span class="sidebar-menu-text">Ma Wishlist (<?php echo $favorisCount; ?>)</span>
                             <i class="fa-solid fa-chevron-right sidebar-arrow"></i>
                         </a>
                     </nav>
@@ -423,109 +380,32 @@ if ($isConnected && \Illuminate\Support\Facades\Schema::hasTable('favoris')) {
         </div>
     </div>
 
-    <div id="cart-sidebar" class="w-full md:w-[480px] flex flex-col shadow-2xl bg-white z-[200]">
-        <div class="flex justify-between items-center p-6 md:p-10 border-b border-gray-100">
-            <h2 class="text-xl font-normal tracking-wide font-sans">Mon Panier (<?php echo $cartCount; ?>)</h2>
-            <button onclick="closeAllSidebars()" class="p-2 hover:opacity-50 transition-opacity">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="square">
-                    <path d="M18 6L6 18M6 6l12 12"></path>
-                </svg>
-            </button>
-        </div>
 
-        <div class="flex-1 overflow-y-auto px-6 md:px-10 py-6">
-            <?php if($sidebarPaniers->isEmpty()): ?>
-                <div class="flex flex-col items-center justify-center h-full text-center">
-                    <p class="text-gray-500 font-light mb-6">Votre panier est actuellement vide.</p>
-                    <a href="<?php echo route('vehicules.flotte'); ?>" class="auth-btn-black w-2/3">Voir les véhicules</a>
-                </div>
-            <?php else: ?>
-                <div class="flex flex-col gap-8">
-                    <?php foreach($sidebarPaniers as $item): ?>
-                        <div class="flex gap-6 border-b border-gray-50 pb-6 last:border-0">
-                            <div class="w-24 h-24 bg-[#f6f5f3] flex items-center justify-center p-2 rounded-sm shrink-0 overflow-hidden">
-                                <?php 
-                                    // --- MISE A JOUR LOGIQUE IMAGE ---
-                                    // Priorité : Image spécifique Véhicule > Image Catégorie > Défaut
-                                    $photoName = !empty($item->vehicule->image) ? $item->vehicule->image : ($item->vehicule->category->photo ?? 'voiture.png');
-                                ?>
-                                <img src="<?php echo asset('images/' . $photoName); ?>" class="w-full h-full object-cover" alt="Véhicule">
-                            </div>
-                            
-                            <div class="flex-1 flex flex-col justify-between py-1">
-                                <div>
-                                    <p class="text-xs text-gray-500 mb-1 uppercase tracking-wider"><?php echo $item->vehicule->category->libelle ?? 'Premium'; ?></p>
-                                    <h3 class="text-sm font-medium text-black"><?php echo $item->vehicule->marque . ' ' . $item->vehicule->modele; ?></h3>
-                                    
-                                    <p class="text-xs text-gray-400 mt-1 italic">
-                                        Dates à confirmer
-                                    </p>
-                                </div>
-                                
-                                <div class="flex justify-between items-end mt-2">
-                                    <div class="border border-gray-200 rounded flex items-center h-8 bg-white">
-                                        <form action="<?php echo route('panier.delete', $item->id); ?>" method="POST" class="h-full">
-                                            <?php echo csrf_field(); ?>
-                                            <?php echo method_field('DELETE'); ?>
-                                            <button class="w-8 h-full flex items-center justify-center hover:bg-gray-100 text-gray-500 transition-colors">
-                                                <i class="fa-regular fa-trash-can text-xs"></i>
-                                            </button>
-                                        </form>
-                                        <div class="w-8 h-full flex items-center justify-center text-xs border-l border-gray-200">1</div>
-                                    </div>
-                                    
-                                    <span class="text-sm font-medium text-gray-400">-- €</span>
-                                </div>
-                            </div>
-                        </div>
-                    <?php endforeach; ?>
-                </div>
-            <?php endif; ?>
-        </div>
 
-        <?php if(!$sidebarPaniers->isEmpty()): ?>
-            <div class="p-6 md:p-10 border-t border-gray-100 bg-white">
-                <div class="flex justify-between items-center mb-6">
-                    <span class="text-base font-normal text-gray-600">Total estimé</span>
-                    <span class="text-lg font-medium">-- €</span>
-                </div>
-                
-                <a href="<?php echo route('panier.index'); ?>" class="block w-full bg-black text-white text-center py-4 rounded-full text-sm font-medium hover:opacity-90 transition-opacity">
-                    Finaliser la commande
-                </a>
-            </div>
-        <?php endif; ?>
-    </div>
+    <header id="main-header" class="fixed top-0 w-full z-[100] group">
 
-    <header id="main-header" class="fixed top-0 w-full z-[100] px-4 md:px-12 py-6 md:py-8 group">
-        <div class="max-w-[1920px] mx-auto flex items-center justify-between">
+        <!-- Ligne principale (Logo + Boutons) -->
+        <div class="max-w-[1920px] mx-auto flex items-center justify-between px-4 md:px-12 py-4 md:py-5">
             
-            <div class="flex items-center gap-4 md:gap-6">
-                <button onclick="openLeftSidebar()" class="flex items-center gap-3 cursor-pointer hover:opacity-70 transition-opacity focus:outline-none">
-                    <svg width="20" height="12" viewBox="0 0 22 14" fill="none">
-                        <line y1="1" x2="22" y2="1" class="nav-icon" />
-                        <line y1="7" x2="22" y2="7" class="nav-icon" />
-                        <line y1="13" x2="22" y2="13" class="nav-icon" />
-                    </svg>
-                    <span class="lv-text nav-text-color hidden md:block">Menu</span>
-                </button>
-                
-
-            </div>
-
-            <div class="absolute left-1/2 top-1/2 transform -translate-x-1/2 -translate-y-1/2">
+            <!-- GAUCHE : LOGO -->
+            <div class="flex items-center">
                 <a href="<?php echo route('home'); ?>" class="block hover:opacity-80 transition-opacity">
                     <img class="header-logo-img object-contain" src="<?php echo asset('images/ADAlogo1.png'); ?>" alt="ADA">
                 </a>
             </div>
 
+            <!-- DROITE : BOUTONS -->
             <div class="flex items-center gap-4 md:gap-10">
+                <a href="<?php echo route('agences.liste'); ?>" class="flex items-center gap-3 cursor-pointer hover:opacity-70 transition-opacity focus:outline-none hidden md:flex">
+                    <span class="lv-text text-[13px] font-medium tracking-wide">Agences</span>
+                </a>
+
                 <?php if($isConnected): ?>
-                    <a href="#" onclick="openRightSidebar(); return false;" class="lv-text nav-text-color hidden md:block hover:opacity-70 transition-opacity font-medium">
+                    <a href="#" onclick="openRightSidebar(); return false;" class="lv-text hidden md:block hover:opacity-70 transition-opacity font-medium">
                         Bonjour <?php echo $headerPrenom; ?>
                     </a>
                 <?php else: ?>
-                    <a href="#" onclick="openContactSidebar(); return false;" class="lv-text nav-text-color hidden md:block hover:opacity-70 transition-opacity cursor-pointer">
+                    <a href="#" onclick="openContactSidebar(); return false;" class="lv-text hidden md:block hover:opacity-70 transition-opacity cursor-pointer">
                         Contactez-nous
                     </a>
                 <?php endif; ?>
@@ -537,39 +417,12 @@ if ($isConnected && \Illuminate\Support\Facades\Schema::hasTable('favoris')) {
                        </svg>
                     </a>
 
-                    <?php 
-                        // Si connecté -> Mes Favoris
-                        // Si PAS connecté -> Login Client (et non Admin)
-                        $favorisLink = $isConnected ? route('favoris.index') : route('client.login.form');
-                    ?>
-                    <a href="<?php echo $favorisLink; ?>" class="relative hover:opacity-60 transition-opacity flex items-center">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" class="nav-icon">
-                            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
-                        </svg>
-                        <?php if($favorisCount > 0): ?>
-                            <span class="absolute -right-0.5 -top-0.5 w-2.5 h-2.5 rounded-full border border-current flex items-center justify-center text-[6px] font-medium nav-text-color shrink-0" style="border-width: 1px;">
-                                <?php echo $favorisCount; ?>
-                            </span>
-                        <?php endif; ?>
-                    </a>
-                    
                     <button onclick="openRightSidebar()" class="hover:opacity-60 transition-opacity focus:outline-none">
                         <svg width="19" height="19" viewBox="0 0 24 24" fill="none" class="nav-icon">
                             <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
                             <circle cx="12" cy="7" r="4"></circle>
                         </svg>
                     </button>
-                    
-                    <a href="#" onclick="openCartSidebar(); return false;" class="relative hover:opacity-60 transition-opacity flex items-center">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" class="nav-icon">
-                            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
-                            <line x1="3" y1="6" x2="21" y2="6"></line>
-                            <path d="M16 10a4 4 0 0 1-8 0"></path>
-                        </svg>
-                        <span class="absolute -right-0.5 -top-0.5 w-2.5 h-2.5 rounded-full border border-current flex items-center justify-center text-[6px] font-medium nav-text-color shrink-0" style="border-width: 1px;">
-                            <?php echo $cartCount; ?>
-                        </span>
-                    </a>
                 </div>
             </div>
         </div>
@@ -600,28 +453,21 @@ if ($isConnected && \Illuminate\Support\Facades\Schema::hasTable('favoris')) {
         const leftSidebar = document.getElementById('left-sidebar');
         const rightSidebar = document.getElementById('right-sidebar');
         const contactSidebar = document.getElementById('contact-sidebar');
-        const cartSidebar = document.getElementById('cart-sidebar');
         const overlay = document.getElementById('sidebar-overlay');
 
         function openLeftSidebar() { closeAllSidebars(false); leftSidebar.classList.add('active'); overlay.classList.add('active'); document.body.style.overflow = 'hidden'; }
         function openRightSidebar() { closeAllSidebars(false); rightSidebar.classList.add('active'); overlay.classList.add('active'); document.body.style.overflow = 'hidden'; }
         function openContactSidebar() { closeAllSidebars(false); contactSidebar.classList.add('active'); overlay.classList.add('active'); document.body.style.overflow = 'hidden'; }
-        function openCartSidebar() { closeAllSidebars(false); cartSidebar.classList.add('active'); overlay.classList.add('active'); document.body.style.overflow = 'hidden'; }
 
         function closeAllSidebars(hideOverlay = true) {
             leftSidebar.classList.remove('active');
             rightSidebar.classList.remove('active');
             contactSidebar.classList.remove('active');
-            cartSidebar.classList.remove('active');
             if(hideOverlay) { overlay.classList.remove('active'); document.body.style.overflow = ''; }
         }
     </script>
     
-    <?php if(session('cart_updated')): ?>
-    <script>
-        document.addEventListener('DOMContentLoaded', function() { openCartSidebar(); });
-    </script>
-    <?php endif; ?>
+
 
     <style>
         #main-header { z-index: 100 !important; }

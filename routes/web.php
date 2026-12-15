@@ -47,12 +47,9 @@ Route::post('/inscription', [ClientController::class, 'register'])->name('client
 Route::get('/auth/google', [\App\Http\Controllers\OAuthController::class, 'redirectToGoogle'])->name('auth.google');
 Route::get('/auth/google/callback', [\App\Http\Controllers\OAuthController::class, 'handleGoogleCallback'])->name('auth.google.callback');
 
-// --- 4. PANIER & COMMANDE (NOUVEAU SYSTÈME) ---
-Route::get('/panier', [PanierController::class, 'index'])->name('panier.index');
-Route::post('/panier/ajouter', [PanierController::class, 'store'])->name('panier.add');
-Route::delete('/panier/{id}', [PanierController::class, 'destroy'])->name('panier.delete');
-// La route CRUCIALE pour valider la réservation
-Route::post('/panier/valider', [PanierController::class, 'validerCommande'])->name('panier.valider');
+// --- 4. RÉSERVATION DIRECTE ---
+Route::get('/reservation/{id}', [LocationController::class, 'create'])->name('reservation.create');
+Route::post('/reserver/{vehicule_id}', [LocationController::class, 'reserver'])->name('reservation.store');
 
 // --- 5. ESPACE CLIENT & LOCATIONS (SÉCURISÉ) ---
 Route::middleware(['auth:client'])->group(function () {
@@ -67,10 +64,7 @@ Route::middleware(['auth:client'])->group(function () {
     // Actions sur les voyages (Stop / Annuler)
     Route::post('/location/{id}/stop', [LocationController::class, 'stop'])->name('location.stop');
     Route::delete('/location/{id}', [LocationController::class, 'destroy'])->name('location.destroy');
-Route::middleware(['auth:client'])->group(function () {
-    Route::post('/favoris/toggle', [App\Http\Controllers\FavorisController::class, 'toggle'])->name('favoris.toggle');
-    Route::get('/mes-favoris', [App\Http\Controllers\FavorisController::class, 'index'])->name('favoris.index');
-});
+
     // Préférences & Famille
     Route::post('/mon-profil/preferences', [ClientController::class, 'updatePreferences'])->name('client.preferences.update');
     Route::post('/mon-profil/carte', [ClientController::class, 'addCard'])->name('client.card.add');
@@ -79,12 +73,8 @@ Route::middleware(['auth:client'])->group(function () {
     Route::delete('/mon-profil/famille/{id}', [ClientController::class, 'removeFamilyMember'])->name('client.family.remove');
 });
 
-// --- 6. FLOTTE & RECHERCHE ---
-Route::get('/flotte', [ClientController::class, 'touteLaFlotte'])->name('vehicules.flotte');
-Route::get('/categorie/{id}', [ClientController::class, 'vehiculesParCategorie'])->name('vehicules.categorie');
-Route::get('/vehicule/{id}', [AgenceController::class, 'showVehiculeDetails'])->name('vehicule.details');
-
 // Agences & Recherche
+Route::get('/vehicule/{id}', [AgenceController::class, 'showVehiculeDetails'])->name('vehicule.details');
 Route::get('/agences', [AgenceController::class, 'listeAgences'])->name('agences.liste');
 Route::get('/agence/{id}', [AgenceController::class, 'details'])->name('agence.details');
 Route::get('/recherche', [AgenceController::class, 'searchForm'])->name('location.search.form');
@@ -96,10 +86,31 @@ Route::get('/api/offres/search', [AgenceController::class, 'searchHomeVehicules'
 Route::get('/carrieres', function () {
     return view('pages.careers'); 
 })->name('carrieres');
-// --- 7. COMPATIBILITÉ (ANCIENS LIENS DE RÉSERVATION) ---
-// Ces routes servent à éviter les erreurs 404 si des liens traînent encore vers l'ancien système
-Route::get('/reservation/{id}', [LocationController::class, 'create'])->name('reservation.create');
-Route::post('/reserver/{vehicule_id}', [LocationController::class, 'reserver'])->name('reservation.store');
+
+Route::get('/contact', function () {
+    return view('pages.contact');
+})->name('contact');
+
+Route::get('/mentions-legales', function () {
+    return view('pages.mentions-legales');
+})->name('mentions-legales');
+
+Route::get('/politique-de-confidentialite', function () {
+    return view('pages.politique-confidentialite');
+})->name('politique-confidentialite');
+
+Route::get('/accessibilite', function () {
+    return view('pages.accessibilite');
+})->name('accessibilite');
+
+Route::get('/conditions-generales', function () {
+    return view('pages.conditions-generales');
+})->name('conditions-generales');
+
+Route::get('/plan-du-site', function () {
+    return view('pages.plan-du-site');
+})->name('plan-du-site');
+
 
 // --- 8. MARKETING & DIVERS ---
 Route::post('/newsletter', [AgenceController::class, 'subscribeNewsletter'])->name('newsletter.subscribe');

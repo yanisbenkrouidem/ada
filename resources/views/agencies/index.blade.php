@@ -129,23 +129,18 @@ $title = 'La Maison ADA - Héritage & Savoir-faire';
         }
     </style>
 </head>
-<body class="pb-20">
+<body class="flex flex-col min-h-screen">
 
     <header id="main-header" class="fixed top-0 w-full z-[100] px-4 md:px-12 py-6 md:py-8 group">
         <div class="max-w-[1920px] mx-auto flex items-center justify-between">
             
             <div class="flex items-center gap-4 md:gap-6">
-                <button class="flex items-center gap-3 cursor-pointer hover:opacity-70 transition-opacity focus:outline-none">
-                    <svg width="20" height="12" viewBox="0 0 22 14" fill="none">
-                        <line y1="1" x2="22" y2="1" class="nav-icon" style="stroke:black; stroke-width:1.5px;" />
-                        <line y1="7" x2="22" y2="7" class="nav-icon" style="stroke:black; stroke-width:1.5px;" />
-                        <line y1="13" x2="22" y2="13" class="nav-icon" style="stroke:black; stroke-width:1.5px;" />
-                    </svg>
-                    <span class="text-[13px] hidden md:block">Menu</span>
-                </button>
+                <a href="{{ route('agences.liste') }}" class="flex items-center gap-3 cursor-pointer hover:opacity-70 transition-opacity focus:outline-none">
+                    <span class="text-[13px] font-medium tracking-wide">Agences</span>
+                </a>
                 
                 <div class="relative hidden lg:block">
-                    <form action="{{ route('vehicules.flotte') }}" method="GET">
+                    <form action="{{ route('home') }}" method="GET">
                         <i class="fa-solid fa-magnifying-glass nav-search-icon-pos"></i>
                         <input type="text" name="search_ville" class="nav-search-input" placeholder="Rechercher..." autocomplete="off">
                     </form>
@@ -164,19 +159,6 @@ $title = 'La Maison ADA - Héritage & Savoir-faire';
                 </a>
                 
                 <div class="flex items-center gap-4 md:gap-6">
-                    <a href="{{ route('favoris.index') }}" class="relative hover:opacity-60 transition-opacity flex items-center">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" class="nav-icon" style="stroke:black; stroke-width:1.5px;">
-                            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
-                        </svg>
-                    </a>
-                    
-                    <a href="#" class="relative hover:opacity-60 transition-opacity flex items-center">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" class="nav-icon" style="stroke:black; stroke-width:1.5px;">
-                            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
-                            <line x1="3" y1="6" x2="21" y2="6"></line>
-                            <path d="M16 10a4 4 0 0 1-8 0"></path>
-                        </svg>
-                    </a>
                 </div>
             </div>
         </div>

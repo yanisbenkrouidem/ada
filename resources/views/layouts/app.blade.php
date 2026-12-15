@@ -63,7 +63,7 @@
         $cartCount = 0;
         $sidebarTotal = 0;
 
-        if (\Illuminate\Support\Facades\Schema::hasTable('paniers')) {
+        if (file_exists(app_path('Models/Panier.php')) && class_exists('\App\Models\Panier') && \Illuminate\Support\Facades\Schema::hasTable('paniers')) {
             // C'EST ICI LA CORRECTION : 'vehicule.category' (ANGLAIS)
             $query = \App\Models\Panier::with('vehicule.category');
             
@@ -104,7 +104,7 @@
             @if($sidebarPaniers->isEmpty())
                 <div class="flex flex-col items-center justify-center h-full text-center">
                     <p class="text-gray-500 font-light mb-6">Votre panier est actuellement vide.</p>
-                    <a href="{{ route('vehicules.flotte') }}" class="inline-block bg-black text-white px-8 py-3 rounded-full text-sm font-medium">Voir les véhicules</a>
+                    <a href="{{ route('home') }}#search-section" class="inline-block bg-black text-white px-8 py-3 rounded-full text-sm font-medium">Faire une recherche</a>
                 </div>
             @else
                 <div class="flex flex-col gap-8">
