@@ -642,34 +642,6 @@ $heroImage2 = function_exists('asset') ? asset('images/williamsreunauly.jpg') : 
 
         </div>
 
-        <div class="absolute top-1/2 -translate-y-1/2 left-4 md:left-8 max-w-[280px] lg:max-w-sm z-50 text-white/90 text-xs md:text-sm leading-relaxed hidden md:block">
-            Le Ciao Kombucha saveur Dragon allie la douceur exotique du fruit du dragon à la fraîcheur légère du thé fermenté. Une boisson peu sucrée, naturellement pétillante, pour une pause tropicale extrêmement rafraîchissante. Grâce à sa fermentation naturelle, il regorge de probiotiques bénéfiques à l'équilibre de votre flore intestinale.
-        </div>
-
-        <!-- Glassmorphism Card (Right) -->
-        <div class="absolute right-0 md:right-2 top-1/2 -translate-y-1/2 z-[60] w-[300px] rounded-[32px] bg-white/70 backdrop-blur-xl border border-white/60 shadow-[0_8px_30px_rgb(0,0,0,0.12)] overflow-hidden hidden xl:block pb-4">
-            <!-- Header -->
-            <div class="flex justify-between items-center p-6 pb-2">
-                <div class="flex items-center">
-                    <span class="font-black text-3xl tracking-tighter text-[#2D2422] uppercase" style="font-family: Impact, sans-serif;">CIAO</span>
-                    <span class="text-[9px] font-bold uppercase tracking-widest text-[#2D2422] ml-1" style="writing-mode: vertical-rl; transform: rotate(180deg);">Kombucha</span>
-                </div>
-                <div class="w-10 h-10 bg-[#2D2422] rounded-full flex justify-center items-center cursor-pointer hover:bg-black transition-colors">
-                    <i class="fa-solid fa-bars text-white text-sm"></i>
-                </div>
-            </div>
-            
-            <!-- Body -->
-            <div class="px-6 text-center mt-4">
-                <p class="text-[#333] text-[15px] leading-[1.6] font-serif mb-6 text-justify">
-                    J'ai découvert le Kombucha en Asie, et ça m'a énormément aidé à diminuer ma consommation quotidienne de sodas. Je me suis donné pour mission d'en créer un au goût le plus accessible, afin de populariser ce type de boisson au plus grand nombre : c'est comme ça qu'est né Ciao Kombucha !
-                </p>
-                <div class="flex justify-center mb-2">
-                    <span style="font-family: 'Brush Script MT', 'Comic Sans MS', cursive; font-size: 46px; color: #2D2422; transform: rotate(-8deg); display: inline-block; line-height: 1;">Squeezie</span>
-                </div>
-            </div>
-        </div>
-
         <div id="hero-pagination" class="absolute bottom-8 left-1/2 -translate-x-1/2 z-50 flex items-center gap-2 p-2 rounded-full bg-white/10 backdrop-blur-md border border-white/20 shadow-lg cursor-pointer hidden md:flex">
             <div class="hero-indicator active w-8 h-1.5 bg-white rounded-full transition-all duration-500" onclick="goToSlide(0)"></div>
             <div class="hero-indicator w-1.5 h-1.5 bg-white/40 rounded-full transition-all duration-500" onclick="goToSlide(1)"></div>
