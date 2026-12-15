@@ -27,7 +27,6 @@
     "env": {
         "APP_NAME": "ADA Location",
         "APP_ENV": "production",
-        "APP_KEY": "REDACTED",
         "APP_DEBUG": "false",
         "APP_URL": "https://ada.benkrouidem.com",
         "LOG_CHANNEL": "stderr",
@@ -41,8 +40,7 @@
         "DB_HOST": "mysql-yanis.alwaysdata.net",
         "DB_PORT": "3306",
         "DB_DATABASE": "yanis_ada",
-        "DB_USERNAME": "yanis",
-        "DB_PASSWORD": "REDACTED",
+        "DB_USERNAME": "yanis_ada",
         "SESSION_DRIVER": "cookie",
         "SESSION_LIFETIME": "120",
         "CACHE_STORE": "file",
